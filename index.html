@@ -1,1 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnderChest — Painel de Controle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
 
+  <aside class="sidebar">
+    <div class="brand">🟪 EnderChest</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">📊 Painel Geral</a></li>
+      <li><a href="produtos.html">📦 Produtos & Catálogo</a></li>
+      <li><a href="movimentacoes.html">🔄 Movimentações & Relatórios</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Painel de Controle</h1>
+        <p style="color:var(--text-muted)">Visão geral do inventário local e alertas de reposição</p>
+      </div>
+      <div class="actions-bar">
+        <button class="btn btn-outline" onclick="toggleTheme()">🌓 Alternar Tema</button>
+        <button class="btn btn-outline" onclick="resetDemo()">↺ Restaurar Demo</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-title">Produtos Cadastrados (SKUs)</div>
+        <div class="kpi-value" id="kpi-skus">0</div>
+      </div>
+      <div class="card">
+        <div class="kpi-title">Total de Unidades em Estoque</div>
+        <div class="kpi-value" id="kpi-itens">0</div>
+      </div>
+      <div class="card">
+        <div class="kpi-title">Valor Patrimonial</div>
+        <div class="kpi-value" id="kpi-valor">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="kpi-title">Alertas de Reposição</div>
+        <div class="kpi-value" id="kpi-alertas" style="color:var(--warning)">0</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>⚠️ Alertas de Estoque Mínimo</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Produto</th>
+                <th>Atual</th>
+                <th>Mínimo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-alertas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🕒 Últimas Movimentações</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Qtd</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-ultimos-mov"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
