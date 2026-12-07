@@ -1,1 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnderChest — Produtos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="produtos">
 
+  <aside class="sidebar">
+    <div class="brand">🟪 EnderChest</div>
+    <ul class="nav-links">
+      <li><a href="index.html">📊 Painel Geral</a></li>
+      <li><a href="produtos.html" class="active">📦 Produtos & Catálogo</a></li>
+      <li><a href="movimentacoes.html">🔄 Movimentações & Relatórios</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Produtos & Catálogo</h1>
+        <p style="color:var(--text-muted)">Gerencie itens, preços, fornecedores e níveis mínimos</p>
+      </div>
+      <div class="actions-bar">
+        <button class="btn btn-outline" onclick="toggleTheme()">🌓 Alternar Tema</button>
+      </div>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 1rem;">➕ Cadastrar Novo Produto</h3>
+      <form onsubmit="adicionarProduto(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+        <div class="form-group">
+          <label>Código SKU</label>
+          <input type="text" id="prod-sku" class="form-control" placeholder="Ex: EC-005" required>
+        </div>
+        <div class="form-group">
+          <label>Nome do Produto</label>
+          <input type="text" id="prod-nome" class="form-control" placeholder="Ex: SSD NVMe 1TB" required>
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <input type="text" id="prod-cat" class="form-control" placeholder="Armazenamento" required>
+        </div>
+        <div class="form-group">
+          <label>Fornecedor</label>
+          <input type="text" id="prod-forn" class="form-control" placeholder="TechDistribuidora">
+        </div>
+        <div class="form-group">
+          <label>Qtd. Inicial</label>
+          <input type="number" id="prod-qtd" class="form-control" min="0" value="10" required>
+        </div>
+        <div class="form-group">
+          <label>Estoque Mínimo</label>
+          <input type="number" id="prod-min" class="form-control" min="1" value="5" required>
+        </div>
+        <div class="form-group">
+          <label>Preço Unitário (R$)</label>
+          <input type="number" id="prod-preco" class="form-control" step="0.01" min="0" value="0.00" required>
+        </div>
+        <div class="form-group">
+          <label>Validade (Opcional)</label>
+          <input type="date" id="prod-val" class="form-control">
+        </div>
+        <div class="form-group" style="display:flex; align-items:flex-end;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Salvar Produto</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+        <h3>📋 Inventário Atual</h3>
+        <input type="text" class="form-control" style="max-width:300px;" placeholder="Buscar por nome, SKU ou categoria..." oninput="renderProdutos(this.value)">
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Produto / Fornecedor</th>
+              <th>Categoria</th>
+              <th>Qtd / Mín</th>
+              <th>Preço</th>
+              <th>Validade</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-produtos"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
