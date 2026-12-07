@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnderChest — Movimentações</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="movimentacoes">
 
+  <aside class="sidebar">
+    <div class="brand">🟪 EnderChest</div>
+    <ul class="nav-links">
+      <li><a href="index.html">📊 Painel Geral</a></li>
+      <li><a href="produtos.html">📦 Produtos & Catálogo</a></li>
+      <li><a href="movimentacoes.html" class="active">🔄 Movimentações & Relatórios</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Movimentações & Relatórios</h1>
+        <p style="color:var(--text-muted)">Registre entradas, baixas de estoque e exporte o balanço em CSV</p>
+      </div>
+      <div class="actions-bar">
+        <button class="btn btn-success" onclick="exportarCSV()">📥 Exportar Estoque (CSV)</button>
+        <button class="btn btn-outline" onclick="toggleTheme()">🌓 Alternar Tema</button>
+      </div>
+    </header>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h3 style="margin-bottom: 1rem;">🔄 Registrar Entrada ou Saída</h3>
+      <form onsubmit="registrarMovimento(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div class="form-group">
+          <label>Produto</label>
+          <select id="mov-produto" class="form-control" required></select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Operação</label>
+          <select id="mov-tipo" class="form-control" required>
+            <option value="ENTRADA">ENTRADA (+)</option>
+            <option value="SAIDA">SAÍDA (-)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantidade</label>
+          <input type="number" id="mov-qtd" class="form-control" min="1" value="1" required>
+        </div>
+        <div class="form-group">
+          <label>Observação / Nota Fiscal</label>
+          <input type="text" id="mov-obs" class="form-control" placeholder="Ex: NF 1234 ou Venda balcão">
+        </div>
+        <div class="form-group" style="display:flex; align-items:flex-end;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar Lançamento</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 1rem;">📜 Histórico Completo de Auditoria</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data / Hora</th>
+              <th>Produto</th>
+              <th>Operação</th>
+              <th>Quantidade</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-historico"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
